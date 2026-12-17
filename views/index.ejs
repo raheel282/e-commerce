@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop</title>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            let flashMessage = document.getElementById("flash-message");
+            if (flashMessage) {
+                setTimeout(() => {
+                    flashMessage.classList.add("opacity-0");
+                    setTimeout(() => flashMessage.remove(), 500); 
+                }, 3000);
+            }
+        });
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideIn {
+            from { transform: translateY(-20px) translateX(-50%); opacity: 0; }
+            to { transform: translateY(0) translateX(-50%); opacity: 1; }
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+            border-color: #cbd5e0;
+        }
+
+        .form-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .auth-button {
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .auth-button:hover {
+            transform: translateY(-1px);
+        }
+
+        #flash-message {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .owner-link {
+            transition: all 0.3s ease;
+            color: #3b82f6;
+        }
+
+        .owner-link:hover {
+            text-decoration: underline;
+            transform: translateX(2px);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen bg-gray-100">
+    <% if (message && message.length > 0) { %>
+        <div id="flash-message" class="fixed top-5 left-1/2 transform -translate-x-1/2 p-3 rounded-md bg-red-500 text-white shadow-lg transition-opacity duration-500">
+            <%= message %>
+        </div>
+    <% } %>
+
+    <div class="text-center mb-8">
+        <h1 class="text-2xl font-bold mb-4 text-gray-800">Welcome to Shop</h1>
+        
+        <div class="space-y-8">
+            <div class="auth-section">
+                <h3 class="text-xl font-semibold mb-4 text-gray-700">Register</h3>
+                <form method="post" action="/users/register" class="bg-white p-6 rounded-lg shadow-md w-80 space-y-4">
+                    <input type="text" placeholder="Enter name" name="fullname" 
+                           class="form-input w-full p-2 border rounded focus:outline-none">
+                    <input type="email" placeholder="Enter email" name="email" 
+                           class="form-input w-full p-2 border rounded focus:outline-none">
+                    <input type="password" placeholder="Enter password" name="password" 
+                           class="form-input w-full p-2 border rounded focus:outline-none">
+                    <input type="submit" value="Register" 
+                           class="auth-button w-full bg-blue-500 hover:bg-blue-600 text-white p-2 rounded cursor-pointer">
+                </form>
+            </div>
+
+            <div class="auth-section">
+                <h3 class="text-xl font-semibold mb-4 text-gray-700">Login</h3>
+                <form method="post" action="/users/login" class="bg-white p-6 rounded-lg shadow-md w-80 space-y-4">
+                    <input type="email" placeholder="Enter email" name="email" 
+                           class="form-input w-full p-2 border rounded focus:outline-none">
+                    <input type="password" placeholder="Enter password" name="password" 
+                           class="form-input w-full p-2 border rounded focus:outline-none">
+                    <input type="submit" value="Login" 
+                           class="auth-button w-full bg-green-500 hover:bg-green-600 text-white p-2 rounded cursor-pointer">
+                </form>
+            </div>
+        </div>
+
+        <a href="/owners/ownerRegister" class="owner-link mt-6 inline-block font-medium">
+            Register as owner
+        </a>
+    </div>
+</body>
+</html>

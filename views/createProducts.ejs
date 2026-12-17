@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Product</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <div class="w-full max-w-md p-6 bg-white shadow-md rounded-lg">
+        <% if (message) { %>
+        <div id="flashMessage" class="bg-red-500 text-white text-center p-2 rounded mb-4">
+            <%= message %>
+        </div>
+        <% } %>
+        
+        <h1 class="text-2xl font-bold mb-4 text-center">Create Product</h1>
+        <form method="post" action="/products/createProduct" enctype="multipart/form-data" class="space-y-4">
+            <div>
+                <label class="block text-gray-700">Add Product Image</label>
+                <input type="file" name="file" class="w-full p-2 border rounded">
+            </div>
+            <input type="text" placeholder="Product Name" name="name" class="w-full p-2 border rounded">
+            <input type="number" placeholder="Product Price" name="price" class="w-full p-2 border rounded">
+            <input type="number" placeholder="Discount Price" name="discount" class="w-full p-2 border rounded">
+            
+            <p class="font-semibold text-gray-700">Panel Details</p>
+            <input type="text" placeholder="Background Color" name="bgcolor" class="w-full p-2 border rounded">
+            <input type="text" placeholder="Panel Color" name="panelColor" class="w-full p-2 border rounded">
+            <input type="text" placeholder="Text Color" name="textColor" class="w-full p-2 border rounded">
+            
+            <input type="submit" value="Create Product" class="w-full bg-blue-500 text-white py-2 rounded cursor-pointer hover:bg-blue-600">
+        </form>
+        <a href="/users/logout" class="fixed top-3 right-3 bg-red-500 text-white px-4 py-2 rounded shadow hover:bg-red-600 transition-colors">
+            Logout
+        </a>
+    </div>
+</body>
+</html>

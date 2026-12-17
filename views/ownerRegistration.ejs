@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Registration</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom animations */
+        @keyframes slideDown {
+            from { transform: translateY(-100%) translateX(-50%); }
+            to { transform: translateY(0) translateX(-50%); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* Flash message styling */
+        #flashMessage {
+            animation: slideDown 0.5s ease-out;
+            z-index: 1000;
+        }
+
+        #flashMessage.fade-out {
+            animation: fadeOut 0.5s ease-in forwards;
+        }
+
+        /* Form container enhancements */
+        .form-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 48%, rgba(59, 130, 246, 0.1) 50%, transparent 52%);
+            animation: rotate 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Input field enhancements */
+        .input-field:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        /* Button enhancements */
+        .submit-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.2) 50%, transparent 52%);
+            animation: rotate 6s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .submit-btn:hover::after {
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+    <% if (message) { %>
+        <div id="flashMessage" class="fixed top-0 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-4 py-2 rounded-b-lg shadow-md text-center w-full max-w-md">
+            <%= message %>
+        </div>
+        <script>
+            setTimeout(() => {
+                const flashMessage = document.getElementById("flashMessage");
+                flashMessage.classList.add('fade-out');
+                setTimeout(() => {
+                    flashMessage.style.display = "none";
+                }, 500);
+            }, 3000);
+        </script>
+    <% } %>
+
+    <div class="form-container w-full max-w-md bg-white p-6 rounded-lg shadow-lg relative">
+        <div class="relative z-10">
+            <h1 class="text-2xl font-semibold text-center mb-4">Owner Registration</h1>
+
+            <form method="post" action="/owners/createOwner" class="space-y-4">
+                <input type="text" name="fullname" placeholder="Enter Name" 
+                    class="input-field w-full p-2 border border-gray-300 rounded focus:ring focus:ring-blue-300">
+                
+                <input type="text" name="gstNumber" placeholder="Enter GST Number" 
+                    class="input-field w-full p-2 border border-gray-300 rounded focus:ring focus:ring-blue-300">
+                
+                <input type="email" name="email" placeholder="Enter Email" 
+                    class="input-field w-full p-2 border border-gray-300 rounded focus:ring focus:ring-blue-300">
+                
+                <input type="password" name="password" placeholder="Enter Password" 
+                    class="input-field w-full p-2 border border-gray-300 rounded focus:ring focus:ring-blue-300">
+                
+                <button type="submit" 
+                    class="submit-btn w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">
+                    Create
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

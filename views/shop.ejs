@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        setTimeout(() => {
+            const flashMessage = document.getElementById('flash-message');
+            if (flashMessage) {
+                flashMessage.classList.add('hidden');
+            }
+        }, 3000);
+    </script>
+</head>
+<body>
+    <!-- Flash Message -->
+    <% if (message) { %>
+        <div id="flash-message" class="fixed top-5 left-1/2 transform -translate-x-1/2 bg-red-500 text-white px-4 py-2 rounded shadow-lg z-50">
+            <span><%= message %></span>
+        </div>
+    <% } %>
+
+    <h1 class="text-2xl font-bold text-center my-5">The Shop</h1>
+    <div class="w-full h-screen flex items-start px-20 py-10">
+        <div class="w-[25%] flex h-screen flex-col items-start">
+            <div class="flex items-center gap-2">
+                <h3 class="font-semibold">Sort by</h3>
+                <form action="/shop">
+                    <select class="border-[1px] px-2 py-1 rounded" name="sortby">
+                        <option value="popular">Popular</option>
+                        <option value="newest">Newest</option>
+                    </select>
+                </form>
+            </div>
+            <div class="flex flex-col mt-10">
+                <a class="block w-fit mb-2 font-medium" href="">New Collection</a>
+                <a class="block w-fit mb-2 font-medium" href="/users/products">All Products</a>
+                <a class="block w-fit mb-2 font-medium" href="/users/discountedProducts">Discounted Products</a>
+                <a class="block w-fit mb-2 font-medium text-blue-600" href="/users/cart">My Cart</a>
+            </div>
+            <div class="mt-20">
+                <h3 class="font-semibold">Filter by:</h3>
+                <a class="block w-fit mb-2 font-medium" href="">Availability</a>
+                <a class="block w-fit mb-2 font-medium" href="/users/discountedProducts">Discount</a>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="w-[75%] flex flex-wrap gap-5">
+            <% products.forEach(function(product){ %>
+                <div class="w-60 shadow-lg rounded-lg overflow-hidden bg-white">
+                    <!-- Product Image -->
+                    <div class="w-full h-52 flex items-center justify-center bg-[<%= product.bgcolor %>]">
+                        <img class="h-[12rem] object-contain" src="data:image/jpeg;base64,<%= product.image.toString('base64') %>" alt="">
+                    </div>
+                    <!-- Product Details -->
+                    <div class="flex justify-between bg-[<%= product.panelcolor %>] items-center px-4 py-4 text-[<%= product.textcolor %>]">
+                        <div>
+                            <h3 class="font-semibold"><%= product.name %></h3>
+                            <% if (product.discount == 0) { %>
+                                <h4 class="text-lg">₹ <%= product.price %></h4>
+                            <% } else { %>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-gray-500 line-through">₹ <%= product.price %></span>
+                                    <span class="text-red-600 font-bold">₹ <%= product.discount %></span>
+                                </div>
+                            <% } %>
+                        </div>
+                        <!-- Add to Cart Button -->
+                        <button class="w-8 h-8 flex items-center justify-center rounded-full bg-white shadow-md border border-gray-300 hover:bg-gray-200 transition">
+                            <a class="text-lg font-bold" href="/users/add/<%= product._id %>">+</a>
+                        </button>
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+    </div>
+    <a href="/users/logout" class="fixed top-3 right-3 bg-red-500 text-white px-4 py-2 rounded shadow hover:bg-red-600 transition-colors">
+        Logout
+    </a>
+</body>
+</html>
